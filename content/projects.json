@@ -1,0 +1,211 @@
+[
+  {
+    "slug": "arm-on-a-car",
+    "title": "Arm on a Car",
+    "featured": true,
+    "kind": "Robotics",
+    "status": "In simulation, still improving",
+    "oneLine": "A small car drives past a block and its arm takes it without stopping. In simulation, for now.",
+    "summary": "I modelled a hobby robot arm on a two-wheel car in MuJoCo and trained policies to pick up a block. The four servos report no position and the two motors have no encoders, so the policy never sees where its joints really are. I also measured a real forearm servo and built its error into the simulator.",
+    "number": {
+      "value": "93.7%",
+      "label": "of 300 simulated starts ended with the block grabbed and the car driven clear, without dropping below 10 cm/s",
+      "source": "arm-on-a-car/README.md:13"
+    },
+    "facts": [
+      "On stop-and-grab, tuned inverse kinematics still matches learning: 99.5% in 3.35 s against 98.7% in 2.3 s on the same 600 starts.",
+      "A separate reach policy gets within 10 mm on 99.2% of 400 unseen targets, with a median error of 0.5 mm.",
+      "The first version grabbed the block, then crashed into its stand in 113 of 120 runs. I rewrote the task so it has to drive clear."
+    ],
+    "limit": "Every grab shown here is simulated, and most policies come from one training seed. With rendered phone-camera detections, stop-and-grab drops from 99% to 30%, so the camera is the next problem to solve.",
+    "tools": [
+      "MuJoCo",
+      "Python",
+      "PyTorch",
+      "Stable-Baselines3",
+      "Arduino"
+    ],
+    "links": []
+  },
+  {
+    "slug": "flex-glove-hand",
+    "title": "Flex-glove robotic hand",
+    "featured": true,
+    "kind": "Robotics",
+    "status": "Built prototype",
+    "oneLine": "A glove with flex sensors drives a servo per finger, so a hand copies the wearer's hand.",
+    "summary": "Flex sensors on a glove measure how far each finger is bent, and an Arduino moves one servo per finger to match. I designed the hand in SolidWorks, built and wired it, and wrote the Arduino and Processing code. It was a solo project for an electronics and instrumentation course.",
+    "number": {
+      "value": "4 to 5",
+      "label": "Four flex sensors drive five servos. The pinky copies the ring finger.",
+      "source": "flex-glove-hand/README.md:44, 46, 59"
+    },
+    "facts": [
+      "All five servos run without a library. Pulses rise together and drop after 1000 to 2250 µs.",
+      "A 128x64 SSD1306 OLED on A4/A5 shows state, grip percentage and a bar per finger.",
+      "Pressing the stop button stops the servo pulses and turns the LEDs off; pressing it again resumes.",
+      "The Processing live monitor draws a bar per finger from serial data sent about every 50 ms."
+    ],
+    "limit": "The pinky copies the ring finger because the OLED uses A4 and A5, leaving only four analog inputs on an Uno. Comments in both sketches mark what to change for a fifth sensor.",
+    "tools": [
+      "SolidWorks",
+      "Arduino",
+      "Processing"
+    ],
+    "links": [
+      {
+        "label": "Demo video",
+        "href": "https://youtu.be/1JtKel0R6Ek"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/Josh-E-W/flex-glove-robotic-hand"
+      }
+    ]
+  },
+  {
+    "slug": "metal-pedal",
+    "title": "Metal guitar pedal",
+    "featured": true,
+    "kind": "Electronics",
+    "status": "Mostly complete",
+    "oneLine": "A guitar pedal combining an analog overdrive with a Teensy 4.1 for digital effects.",
+    "summary": "I am building a pedal that puts an analog overdrive and a Teensy 4.1 in one box, for an amp with no effects loop. On the breadboard, the power supply, input buffer, overdrive and all three relays work, and clean audio passes through the Teensy. The rev B circuit board is designed.",
+    "number": {
+      "value": "0",
+      "label": "KiCad electrical and design rule violations on the 100 x 100 mm rev B board",
+      "source": "metal-pedal/README.md:5"
+    },
+    "facts": [
+      "With two relays off, the signal skips the overdrive and the Teensy, so the guitar still works when the Teensy is off.",
+      "Both signal paths sit at the same DC bias to avoid thumps when switching.",
+      "A first firmware with a noise gate, pitch shifter, looper and tuner compiles and passes its tests on a computer."
+    ],
+    "limit": "I am still finishing it, and the firmware is not in the public repo yet. I will update this page when the pedal is done.",
+    "tools": [
+      "KiCad",
+      "Teensy 4.1"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Josh-E-W/metal-guitar-pedal"
+      }
+    ]
+  },
+  {
+    "slug": "headstock",
+    "title": "Headstock",
+    "featured": false,
+    "kind": "Android app",
+    "status": "Used on a real guitar",
+    "oneLine": "An Android guitar tool for tuning, chords, beat and intonation, in plain Java.",
+    "summary": "I made an Android guitar tool with four screens: Tune, Chords, Beat and Intonation. It uses the McLeod pitch method and computes chord shapes for any tuning. It is written in plain Java against the Android SDK with no Gradle, AndroidX or third-party libraries.",
+    "number": {
+      "value": "0.24 cents",
+      "label": "Mean pitch error over 1,134 synthetic string sounds. The worst bass note was 4.04 cents off.",
+      "source": "headstock/README.md:39, 44"
+    },
+    "facts": [
+      "CoreTest on 2026-12-25: 1,134 ideal-string cases, 0 misses, 0 octave errors.",
+      "Tune screen uses McLeod pitch detection plus a tracker that rejects stray frames and smooths readings.",
+      "Chords are computed for the current tuning, with 18 tuning presets and a custom tuning editor.",
+      "Metronome counts audio samples for 30-280 BPM, with tap tempo, subdivisions and accents."
+    ],
+    "limit": "I use it on a real guitar, but the error figure comes from computer-made strings, not recordings.",
+    "tools": [
+      "Java",
+      "Android SDK"
+    ],
+    "links": []
+  },
+  {
+    "slug": "jarvis",
+    "title": "JARVIS",
+    "featured": false,
+    "kind": "Voice assistant",
+    "status": "Private, single user",
+    "oneLine": "A voice assistant on my Linux laptop. A double clap wakes it and it reads me a briefing.",
+    "summary": "JARVIS wakes on a double clap, checks that the voice is mine, unlocks the screen and speaks a briefing with weather, calendar and important email. Speech recognition and text to speech run on the laptop, a small local model handles simple requests, and a cloud model (Claude) writes the answers.",
+    "number": {
+      "value": "0 of 74",
+      "label": "wrong actions on 74 commands in a held-out test of a new offline command path, separate from the live assistant. On 48 remarks that were not commands, it acted once.",
+      "source": "held-out test report, 2026-12-25"
+    },
+    "facts": [
+      "The same offline test used 124 spoken-style commands held out from tuning. It understood 92.7% of them correctly.",
+      "I can interrupt it mid sentence, and it resumes where it stopped.",
+      "Actions come from a fixed allowlist. Emails and calendar events are only sent after I say yes and the voice matches."
+    ],
+    "limit": "A single word \"yes\" sometimes scores too low on the voice check, so I have to repeat it. The test numbers are for the separate offline path, not for the assistant I run now.",
+    "tools": [
+      "Python 3.12",
+      "faster-whisper",
+      "Kokoro",
+      "Claude",
+      "Linux"
+    ],
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "privacy.html"
+      }
+    ]
+  },
+  {
+    "slug": "barnacle-bozos",
+    "title": "Barnacle Bozos",
+    "featured": false,
+    "kind": "Game",
+    "status": "Playable, self-hosted",
+    "oneLine": "A browser multiplayer pirate game for 16 friends, with bots, events and silly weapons.",
+    "summary": "A very silly multiplayer pirate game that friends join from a browser, on a computer or phone. Collect gold, then park in the yellow ring at Grandma's to bank it. The most banked gold after four minutes wins.",
+    "number": {
+      "value": "16 players",
+      "label": "Human players per server by default. Bots fill the quiet seas.",
+      "source": "barnacle-bozos/README.md:42, 45, 47"
+    },
+    "facts": [
+      "Node 18+ server with one dependency, ws, listening on PORT (default 3000).",
+      "Defaults: 240 s rounds, bots fill the sea to 5 ships, 16 human players max.",
+      "A red X island lets you dig up 60 gold; shooting near Grandma gets you slippers.",
+      "Random events include Kevin the kraken, grog, butter, disco, big heads and gold rain."
+    ],
+    "limit": "You have to host it yourself, and there is no always-on server to join. Nothing is saved when the server stops.",
+    "tools": [
+      "JavaScript",
+      "Node.js",
+      "WebSockets"
+    ],
+    "links": []
+  },
+  {
+    "slug": "aurora-shaders",
+    "title": "Aurora shaders",
+    "featured": false,
+    "kind": "Minecraft shaderpack",
+    "status": "Checked offline",
+    "oneLine": "Two from-scratch Minecraft shaderpacks for integrated GPUs: Aurora Lite and Aurora Cinematic.",
+    "summary": "I made two from-scratch, forward-rendered Minecraft shaderpacks for integrated GPUs, targeting an Intel Arc Pro 140T at 1080p. Aurora Lite is the base pack; Aurora Cinematic rebuilds lighting and grading around linear light with a single-scattering atmosphere. Both are checked with offline tools on the real Mesa driver rather than in a running game.",
+    "number": {
+      "value": "33",
+      "label": "Shader programs in Aurora Cinematic, checked to compile and link under 11 option sets",
+      "source": "aurora-shaders/README-cinematic.md:84"
+    },
+    "facts": [
+      "Aurora Lite targets an Intel Arc Pro 140T integrated GPU at 1080p on Mesa 26.x.",
+      "Aurora Cinematic uses linear light, ACES filmic tonemap and a single-scattering Rayleigh + Mie sky.",
+      "Cinematic adds 12-tap hemisphere SSAO, golden-angle spiral shadows and FXAA3.11.",
+      "Deliberately skipped to stay in budget: SSR, TAA and raymarched volumetrics."
+    ],
+    "limit": "Both packs were written without a running game. The checks prove the shaders compile on the real graphics driver, not how they look or how fast they run in Minecraft.",
+    "tools": [
+      "GLSL",
+      "Iris",
+      "OptiFine",
+      "C",
+      "Python"
+    ],
+    "links": []
+  }
+]

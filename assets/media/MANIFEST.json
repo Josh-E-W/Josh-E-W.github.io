@@ -1,0 +1,165 @@
+[
+  {
+    "file": "arm-on-a-car.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 51554,
+    "alt": "A simulated wheeled robot lifts an orange block off a pedestal.",
+    "origin": "simulation"
+  },
+  {
+    "file": "arm-on-a-car-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 22196,
+    "alt": "A simulated wheeled robot lifts an orange block off a pedestal.",
+    "origin": "simulation"
+  },
+  {
+    "file": "arm-on-a-car.mp4",
+    "width": 1280,
+    "height": 720,
+    "bytes": 2377482,
+    "alt": "In simulation, the car drives past an orange block and the arm takes it without stopping. The first five unseen test starts, in order, at real speed.",
+    "origin": "simulation",
+    "source": "grab_real_shapes.mp4",
+    "seconds": 12.7
+  },
+  {
+    "file": "flex-glove-hand.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 85018,
+    "alt": "A closed sensor glove beside the curled fingers of the wired robotic hand.",
+    "origin": "photo"
+  },
+  {
+    "file": "flex-glove-hand-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 35914,
+    "alt": "A closed sensor glove beside the curled fingers of the wired robotic hand.",
+    "origin": "photo"
+  },
+  {
+    "file": "flex-glove-hand-open.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 101826,
+    "alt": "An open sensor glove beside the extended robotic fingers on a blue base.",
+    "origin": "photo"
+  },
+  {
+    "file": "flex-glove-hand-closed.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 87060,
+    "alt": "A closed sensor glove beside the curled fingers of the wired robotic hand.",
+    "origin": "photo"
+  },
+  {
+    "file": "flex-glove-hand-cad.webp",
+    "width": 1757,
+    "height": 1072,
+    "bytes": 155954,
+    "alt": "CAD assembly of the robotic palm, thumb and four jointed fingers.",
+    "origin": "CAD"
+  },
+  {
+    "file": "metal-pedal.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 131464,
+    "alt": "Top view of the Metal Pedal Rev B circuit board with red capacitors and a Teensy 4.1 footprint.",
+    "origin": "render"
+  },
+  {
+    "file": "metal-pedal-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 53210,
+    "alt": "Top view of the Metal Pedal Rev B circuit board with red capacitors and a Teensy 4.1 footprint.",
+    "origin": "render"
+  },
+  {
+    "file": "headstock.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 264696,
+    "alt": "Abstract illustration of an orange string vibrating between black strings.",
+    "origin": "generated"
+  },
+  {
+    "file": "headstock-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 74688,
+    "alt": "Abstract illustration of an orange string vibrating between black strings.",
+    "origin": "generated"
+  },
+  {
+    "file": "jarvis.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 415762,
+    "alt": "Abstract illustration of an orange sound wave crossing a dark room.",
+    "origin": "generated"
+  },
+  {
+    "file": "jarvis-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 88334,
+    "alt": "Abstract illustration of an orange sound wave crossing a dark room.",
+    "origin": "generated"
+  },
+  {
+    "file": "barnacle-bozos.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 37984,
+    "alt": "A pirate ship fires across turquoise water near floating crates and coins.",
+    "origin": "screenshot"
+  },
+  {
+    "file": "barnacle-bozos-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 17596,
+    "alt": "A pirate ship fires across turquoise water near floating crates and coins.",
+    "origin": "screenshot"
+  },
+  {
+    "file": "aurora-shaders.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 19604,
+    "alt": "Offline render of the Aurora sky and water shaders with a low sun. Not captured in Minecraft.",
+    "origin": "render"
+  },
+  {
+    "file": "aurora-shaders-800.webp",
+    "width": 800,
+    "height": 500,
+    "bytes": 6258,
+    "alt": "Offline render of the Aurora sky and water shaders with a low sun. Not captured in Minecraft.",
+    "origin": "render"
+  },
+  {
+    "file": "og.png",
+    "width": 1200,
+    "height": 630,
+    "bytes": 258531,
+    "alt": "Josh builds robots, circuits and games. A simulated robot holds an orange block.",
+    "origin": "simulation"
+  },
+  {
+    "file": "favicon.svg",
+    "width": 16,
+    "height": 16,
+    "bytes": 280,
+    "alt": "Black claw holding an orange block.",
+    "origin": "render",
+    "source": "Hand-written SVG"
+  }
+]
